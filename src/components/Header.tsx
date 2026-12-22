@@ -54,6 +54,7 @@ export default function Header() {
     try {
       await api.post("/auth/logout");
     } catch {
+      // mesmo com falha de rede, encerra a sessão local
     } finally {
       limparUsuario();
       navigate("/", { replace: true });
@@ -62,20 +63,10 @@ export default function Header() {
 
   return (
     <header className="sticky-top">
-      <nav
-        className="navbar navbar-expand-lg navbar-dark shadow-sm"
-        style={{ backgroundColor: "#1e3a8a" }}
-        aria-label="Navegação principal"
-      >
+      <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm" aria-label="Navegação principal">
         <div className="container">
           <NavLink to="/home" className="navbar-brand d-flex align-items-center gap-2 fw-bold" onClick={fecharMenus}>
-            <span
-              className="d-inline-flex align-items-center justify-content-center rounded-2 bg-white text-primary fw-bold"
-              style={{ width: 32, height: 32, fontSize: 14 }}
-              aria-hidden="true"
-            >
-              SE
-            </span>
+            <span className="badge bg-white text-primary" aria-hidden="true">SE</span>
             Sistema Escolar
           </NavLink>
 
@@ -132,7 +123,7 @@ export default function Header() {
             </ul>
 
             <div className="d-flex align-items-center gap-2 mt-3 mt-lg-0">
-              <span className="badge rounded-pill text-bg-light px-3 py-2">
+              <span className="badge rounded-pill bg-white text-primary px-3 py-2">
                 {diretor ? "Diretor" : "Professor"}
               </span>
               <button type="button" className="btn btn-outline-light btn-sm" onClick={sair}>
